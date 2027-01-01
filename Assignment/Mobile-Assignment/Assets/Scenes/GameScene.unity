@@ -748,6 +748,7 @@ GameObject:
   - component: {fileID: 575950898}
   - component: {fileID: 575950897}
   - component: {fileID: 575950896}
+  - component: {fileID: 575950899}
   m_Layer: 5
   m_Name: IdleUpgrade
   m_TagString: Untagged
@@ -820,7 +821,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 575950897}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 575950899}
+        m_TargetAssemblyTypeName: IdleUpgrade, Assembly-CSharp
+        m_MethodName: BuyUpgrade
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &575950897
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -859,6 +872,41 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 575950894}
   m_CullTransparentMesh: 1
+--- !u!114 &575950899
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 575950894}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e3a1074180e3b2a40ba1abb55dfbd4d7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::IdleUpgrade
+  upgradeName: Basic Idle Upgrade
+  upgradeDescription: Increase Idle Power by 1
+  upgradeCost:
+    mantissa: 1
+    exponent: 2
+  baseCost:
+    mantissa: 1
+    exponent: 2
+  count:
+    mantissa: 0
+    exponent: 0
+  costModifier:
+    mantissa: 1.25
+    exponent: 0
+  currencyManager: {fileID: 1896765489}
+  singlePurchase: 0
+  nameText: {fileID: 2100563450}
+  descriptionText: {fileID: 2121856307}
+  costText: {fileID: 1397363742}
+  idlePowerIncrease:
+    mantissa: 1
+    exponent: 0
+  idleManager: {fileID: 1896765491}
 --- !u!1 &961632275
 GameObject:
   m_ObjectHideFlags: 0
@@ -1356,7 +1404,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Cost
+  m_text: 'Cost: 100'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -1383,7 +1431,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 60.4
+  m_fontSize: 58.25
   m_fontSizeBase: 24
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -1664,6 +1712,7 @@ GameObject:
   - component: {fileID: 1896765489}
   - component: {fileID: 1896765488}
   - component: {fileID: 1896765487}
+  - component: {fileID: 1896765491}
   m_Layer: 0
   m_Name: GameManager
   m_TagString: Untagged
@@ -1726,6 +1775,21 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1896765491
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1896765486}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 89dbcc81e5748534fb9d9f9765c5c328, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::IdleManager
+  moneyPerSecond:
+    mantissa: 0
+    exponent: 0
 --- !u!1 &2100563448
 GameObject:
   m_ObjectHideFlags: 0
@@ -1783,7 +1847,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Idle Upgrade
+  m_text: Basic Idle Upgrade
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -1810,7 +1874,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 43.5
+  m_fontSize: 29.75
   m_fontSizeBase: 24
   m_fontWeight: 400
   m_enableAutoSizing: 1
