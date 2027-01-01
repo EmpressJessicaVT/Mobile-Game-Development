@@ -15,5 +15,7 @@ public class ClickManager : MonoBehaviour
     public void MoneyClick()
     {
         currencyManager.AddMoney(moneyPerClick);
+        StatTracker.Instance.moneyFromClicks += moneyPerClick;
+        StatTracker.Instance.clicksCount++;
     }
 }
