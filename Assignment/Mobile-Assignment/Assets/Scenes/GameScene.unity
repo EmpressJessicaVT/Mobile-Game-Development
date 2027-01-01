@@ -656,7 +656,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Cost
+  m_text: 'Cost: 10'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -1003,6 +1003,7 @@ GameObject:
   - component: {fileID: 1166449280}
   - component: {fileID: 1166449279}
   - component: {fileID: 1166449278}
+  - component: {fileID: 1166449281}
   m_Layer: 5
   m_Name: ClickUpgrade
   m_TagString: Untagged
@@ -1075,7 +1076,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1166449279}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1166449281}
+        m_TargetAssemblyTypeName: ClickUpgrade, Assembly-CSharp
+        m_MethodName: BuyUpgrade
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &1166449279
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1114,6 +1127,41 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1166449276}
   m_CullTransparentMesh: 1
+--- !u!114 &1166449281
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1166449276}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8442ffd5a1b134944bd81dd6067a2c69, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ClickUpgrade
+  upgradeName: Basic Click Upgrade
+  upgradeDescription: Increase Click Power by 1
+  upgradeCost:
+    mantissa: 1
+    exponent: 1
+  baseCost:
+    mantissa: 1
+    exponent: 1
+  count:
+    mantissa: 0
+    exponent: 0
+  costModifier:
+    mantissa: 1.15
+    exponent: 0
+  currencyManager: {fileID: 1896765489}
+  singlePurchase: 0
+  nameText: {fileID: 1171486666}
+  descriptionText: {fileID: 408281849}
+  costText: {fileID: 566053518}
+  clickPowerIncrease:
+    mantissa: 1
+    exponent: 0
+  clickManager: {fileID: 1896765488}
 --- !u!1 &1171486664
 GameObject:
   m_ObjectHideFlags: 0
@@ -1171,7 +1219,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Click Upgrade
+  m_text: Basic Click Upgrade
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -1198,7 +1246,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 39.65
+  m_fontSize: 29.75
   m_fontSizeBase: 24
   m_fontWeight: 400
   m_enableAutoSizing: 1
