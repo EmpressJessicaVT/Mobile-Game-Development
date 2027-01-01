@@ -23,6 +23,7 @@ public class IdleManager : MonoBehaviour
         {
             yield return new WaitForSeconds(UPDATE_INTERVAL);
             currencyManager.AddMoney(moneyPerSecond * UPDATE_INTERVAL);
+            StatTracker.Instance.moneyFromIdle += moneyPerSecond * UPDATE_INTERVAL;
         }
     }
 }
